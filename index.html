@@ -61,9 +61,9 @@ nav.chips a.full b{color:var(--ok);opacity:1}
 </div></div>
 
 <style>
-main{padding-block:28px 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;align-items:start}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
-.grp{scroll-margin-top:130px}
+main{padding-block:28px 8px;columns:2;column-gap:40px}
+@media(max-width:900px){main{columns:1}}
+.grp{scroll-margin-top:130px;break-inside:avoid;margin-bottom:28px}
 .gh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--ac,var(--blue));padding-bottom:6px;flex-wrap:wrap}
 .gh h2{font-size:26px;color:var(--ac,var(--blue))}
 .gc{font-size:13px;color:var(--mut)}.gc.full{color:var(--ok);font-weight:700}
@@ -94,7 +94,7 @@ li.it.done .nm{color:var(--mut);text-decoration:line-through;text-decoration-col
  .top .tabs{display:flex;width:100%;justify-self:stretch}.tabs button{padding:6px 4px;font-size:18px}
  .bar{padding-block:8px}.bar .wrap{gap:6px}#count{font-size:22px}#count small{font-size:13px}#save{font-size:12px}.track{height:6px}
  nav.chips a{padding:5px 10px}
- main{padding-block:18px 8px;gap:24px}.grp{scroll-margin-top:118px}
+ main{padding-block:18px 8px}.grp{scroll-margin-top:118px;margin-bottom:24px}
  .gh h2{font-size:23px}.tip{font-size:13.5px;padding:7px 10px}
  li.it label{grid-template-columns:24px minmax(0,1fr) auto;gap:10px;padding:10px 2px}
  .box{width:22px;height:22px}.nm{font-size:15.5px}.nt{font-size:13px}.ess{margin-left:4px;font-size:10.5px}
@@ -142,6 +142,8 @@ const P3="d3",P7="week",PM="month";
 const I=(id,n,note,e,q,o={})=>({id,n,note,e,q,...o});
 const can=["can","cans"],pk=["pack","packs"],tb=["tablet","tablets"];
 const SECTIONS=[
+ {id:"money",name:"Money",tip:()=>"Keep cash at home in small notes. Card machines and ATMs stop working in a power cut.",items:[
+  I("d1","Cash in small notes","Card machines fail in power cuts",1,{d3:[[500,"{$} cash"]],week:[[1000,"{$} cash"]],month:[[2000,"{$} cash"]]})]},
  {id:"water",name:"Water",tip:d=>`4 L per person per day: 2 L to drink and 2 L for cooking and washing. About ${d*8} L covers both of you for ${d===30?"the month":d===7?"the week":"3 days"}.`,items:[
   I("w1","Food-grade water containers (20 L)","Fill from the tap and seal; refresh every 6 months",1,{d3:[[1,""]],week:[[3,""]],month:[[12,""]]}),
   I("w2","Bottled water (1.5 L)","Carry-ready for the grab bags",1,{d3:[[4,""]],week:[[6,""]],month:[[12,""]]}),
@@ -189,8 +191,7 @@ const SECTIONS=[
   I("s4","Bucket with lid & cat litter","Emergency toilet",0,{d3:[[1,["bucket","buckets"]],[3,"kg litter"]],week:[[1,["bucket","buckets"]],[5,"kg litter"]],month:[[1,["bucket","buckets"]],[10,"kg litter"]]},{sep:" + "}),
   I("s5","Soap, toothpaste & toothbrushes","",0,{d3:[[1,["bar","bars"]],[1,["tube","tubes"]],[0,["spare brush","spare brushes"]]],week:[[2,["bar","bars"]],[2,["tube","tubes"]],[0,["spare brush","spare brushes"]]],month:[[6,["bar","bars"]],[4,["tube","tubes"]],[2,["spare brush","spare brushes"]]]},{sep:", "}),
   I("s6","Washing-up liquid & disinfectant","",0,{d3:null,week:null,month:[[2,"each"]]})]},
- {id:"docs",name:"Documents & money",tip:()=>"Keep these together in one waterproof pouch.",items:[
-  I("d1","Cash in small notes","Card machines fail in power cuts",1,{d3:[[3,"Enough for {n} days"]],week:[[7,"Enough for {n} days"]],month:[[14,"Enough for {n} days"]]}),
+ {id:"docs",name:"Documents",tip:()=>"Keep these together in one waterproof pouch.",items:[
   I("d2","Copies of ID & insurance","",1,{d3:[[1,"set"]],week:[[1,"set"]],month:[[1,"set"]]}),
   I("d3","Printed contact list","One per grab bag",1,{d3:[[2,["copy","copies"]]],week:[[2,["copy","copies"]]],month:[[2,["copy","copies"]]]}),
   I("d4","Waterproof pouch","",0,{d3:[[1,""]],week:[[1,""]],month:[[1,""]]})]},
@@ -208,7 +209,7 @@ const PLANS={
  month:{days:30,h:"1-month emergency plan",lede:"Food and supplies for two adults for one month.",doc:"plan/kit",tab:"1-month"}
 };
 const ORDER=["d3","week","month"];
-const COL={water:["#0e6fa3","#e1f0f8"],food:["#8b5e00","#faf0d9"],cooking:["#b2401f","#fbe6df"],power:["#6b4fb0","#eee9f8"],health:["#b3264a","#f9e3e9"],hygiene:["#0f7a74","#dff2f0"],docs:["#4a5a6b","#e9edf2"],grab:["#1d5fa8","#e8f0fa"]};
+const COL={money:["#2e7650","#dcefe3"],water:["#0e6fa3","#e1f0f8"],food:["#8b5e00","#faf0d9"],cooking:["#b2401f","#fbe6df"],power:["#6b4fb0","#eee9f8"],health:["#b3264a","#f9e3e9"],hygiene:["#0f7a74","#dff2f0"],docs:["#4a5a6b","#e9edf2"],grab:["#1d5fa8","#e8f0fa"]};
 const ac=id=>COL[id]?`--ac:${COL[id][0]};--acs:${COL[id][1]}`:"";
 
 const $=i=>document.getElementById(i);
@@ -220,6 +221,7 @@ const num=n=>String(Math.round(n*100)/100);
 const part=([n,u])=>{
  if(typeof u==="string"&&u.startsWith("kg")&&n<1)return num(n*1000)+" g"+u.slice(2);
  const w=Array.isArray(u)?(n===1?u[0]:u[1]):u;
+ if(w.includes("{$}"))return w.replace("{$}","$"+Math.round(n).toLocaleString("en-US"));
  return w.includes("{n}")?w.replace("{n}",num(n)):(w?num(n)+" "+w:num(n));
 };
 const show=(parts,sep)=>parts.filter(p=>p[0]>0).map(part).join(sep||" + ");
