@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Emergency supply plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root,:root[data-theme]{color-scheme:light!important;--bg:#fff;--card:#f4f7fb;--ink:#18222d;--mut:#5b6876;--line:#dbe2ea;--blue:#1d5fa8;--bsoft:#e8f0fa;--org:#c25a12;--osoft:#fbe9dc;--ok:#2e7650;--oksoft:#dcefe3}
+*{box-sizing:border-box;min-width:0}
+html,body{background:#fff!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;color:var(--blue);margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+button,input{font:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-block:28px 18px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.top p{grid-column:1/-1}
+.top .tabs{grid-column:2;grid-row:1;justify-self:end;margin-top:0;position:relative;top:22px}
+@media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}.top .tabs{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px;top:0}}
+.top h1{font-size:clamp(36px,6vw,52px)}
+.top p{margin:0;color:var(--mut)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.bar .wrap{display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+#count{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:26px;line-height:1}
+#count small{font:14px "Atkinson Hyperlegible",sans-serif;color:var(--mut);margin-left:6px}
+#save{font-size:13px;color:var(--mut)}
+.track{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.track span{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+nav.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.chips a{flex:none;font-size:13px;color:var(--ac,var(--blue));background:var(--acs,var(--bsoft));border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+nav.chips a b{opacity:.7;margin-left:4px}
+nav.chips a.full b{color:var(--ok);opacity:1}
+.tabs{display:inline-flex;gap:4px;padding:4px;background:var(--bsoft);border-radius:10px;justify-self:start;margin-top:6px}
+.tabs button{flex:1 1 auto;border:0;background:transparent;color:var(--blue);font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px;padding:8px 18px;border-radius:7px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+</style>
+<header class="wrap top">
+  <h1 id="h1">1-month emergency plan</h1>
+  <p id="lede">Food and supplies for two adults for one month. Tick each item as you buy it; your ticks save automatically.</p>
+  <div class="tabs" role="tablist" aria-label="Plan length">
+    <button type="button" role="tab" id="tab-d3" data-p="d3" aria-selected="false">3 days</button>
+    <button type="button" role="tab" id="tab-week" data-p="week" aria-selected="false">7 days</button>
+    <button type="button" role="tab" id="tab-month" data-p="month" aria-selected="true">1 month</button>
+  </div>
+</header>
+<div class="bar"><div class="wrap">
+  <div class="row"><div id="count">0 / 0<small>items ready</small></div><div id="save">Loading…</div></div>
+  <div class="track" role="progressbar" aria-label="Items ready" id="trackwrap"><span id="track"></span></div>
+  <nav class="chips" id="chips" aria-label="Sections"></nav>
+</div></div>
+
+<style>
+main{padding-block:28px 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.grp{scroll-margin-top:130px}
+.gh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--ac,var(--blue));padding-bottom:6px;flex-wrap:wrap}
+.gh h2{font-size:26px;color:var(--ac,var(--blue))}
+.gc{font-size:13px;color:var(--mut)}.gc.full{color:var(--ok);font-weight:700}
+.tip{font-size:14px;color:var(--ink);background:var(--acs,var(--bsoft));padding:8px 12px;border-radius:0 6px 6px 0;border-left:3px solid var(--ac,var(--blue));margin:10px 0 4px}
+ul.items{list-style:none;margin:0;padding:0}
+li.it{border-bottom:1px solid var(--line)}
+li.it label{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding:11px 4px;cursor:pointer;min-height:44px}
+li.it label:hover{background:var(--card)}
+li.it input{position:absolute;opacity:0;width:1px;height:1px}
+.box{width:24px;height:24px;border:2px solid var(--mut);border-radius:5px;display:grid;place-items:center;background:var(--bg)}
+.box svg{width:14px;height:14px;opacity:0}
+li.it input:focus-visible+.box{outline:3px solid var(--blue);outline-offset:2px}
+li.it input:checked+.box{background:var(--ok);border-color:var(--ok)}
+li.it input:checked+.box svg{opacity:1}
+.nm{font-weight:700}
+.ess{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:var(--org);background:var(--osoft);padding:1px 7px;border-radius:4px;vertical-align:2px}
+.opt{color:var(--mut);background:var(--card);border:1px solid var(--line)}
+.nt{display:block;font-size:14px;color:var(--mut)}
+.q{font-size:14px;text-align:right;white-space:nowrap;padding-top:2px;font-variant-numeric:tabular-nums}
+.q em{display:block;font-style:normal;font-size:12px;color:var(--ok)}
+.q em.part{color:var(--blue)}
+.q b{color:var(--blue)}
+li.it.part .box{border-color:var(--blue);background:var(--bsoft)}
+li.it input:disabled+.box{opacity:.7}
+li.it.done .nm{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--ok);text-decoration-thickness:2px}
+@media(max-width:640px){
+ .top{padding-block:18px 12px;gap:6px}.top h1{font-size:32px}.top p{font-size:15px}
+ .top .tabs{display:flex;width:100%;justify-self:stretch}.tabs button{padding:6px 4px;font-size:18px}
+ .bar{padding-block:8px}.bar .wrap{gap:6px}#count{font-size:22px}#count small{font-size:13px}#save{font-size:12px}.track{height:6px}
+ nav.chips a{padding:5px 10px}
+ main{padding-block:18px 8px;gap:24px}.grp{scroll-margin-top:118px}
+ .gh h2{font-size:23px}.tip{font-size:13.5px;padding:7px 10px}
+ li.it label{grid-template-columns:24px minmax(0,1fr) auto;gap:10px;padding:10px 2px}
+ .box{width:22px;height:22px}.nm{font-size:15.5px}.nt{font-size:13px}.ess{margin-left:4px;font-size:10.5px}
+ .q{white-space:normal;max-width:8.5em;font-size:13.5px;line-height:1.3}.q em{display:block;margin-left:0}
+ footer{font-size:13px}
+}
+</style>
+<main class="wrap" id="list"></main>
+
+<style>
+#login{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px}
+#login form{width:min(340px,100%);display:grid;gap:14px;text-align:center}
+#login h2{font-size:34px}
+#login p{margin:0;color:var(--mut);font-size:15px}
+#login input{font-size:28px;letter-spacing:.4em;text-align:center;padding:10px 12px;border:2px solid var(--line);border-radius:10px;min-height:56px}
+#login input:focus{border-color:var(--blue);outline:none}
+#login button{background:var(--blue);color:#fff;border:0;border-radius:10px;font-weight:700;font-size:17px;min-height:50px;cursor:pointer}
+#lerr{color:#b3264a;font-size:14px;min-height:1.2em}
+</style>
+<div id="login">
+  <form id="lform">
+    <h2>Emergency supply plan</h2>
+    <p>Enter your password to open the checklist.</p>
+    <input type="password" id="pw" inputmode="numeric" autocomplete="current-password" aria-label="Password" required>
+    <div id="lerr" role="alert"></div>
+    <button type="submit">Unlock</button>
+  </form>
+</div>
+
+<style>
+footer{padding-block:24px 48px;border-top:1px solid var(--line);margin-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mut)}
+.btn{font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer;min-height:44px}
+.btn.warn{color:var(--org);border-color:var(--org)}
+</style>
+<footer class="wrap">
+  <span>Check dates every 6 months, swap stored water, and use older food in everyday meals.</span>
+  <span style="display:flex;gap:8px;flex-wrap:wrap"><span id="rz"><button type="button" class="btn" id="reset">Clear all ticks</button></span><button type="button" class="btn" id="logout">Log out</button></span>
+</footer>
+
+<script>
+{
+/* q: amount per plan as parts [number, unit] (unit may be [singular, plural] or contain {n}); null = not on that plan.
+   lbl overrides how a plan's full amount is written. e: 1 essential, 2 optional. */
+const P3="d3",P7="week",PM="month";
+const I=(id,n,note,e,q,o={})=>({id,n,note,e,q,...o});
+const can=["can","cans"],pk=["pack","packs"],tb=["tablet","tablets"];
+const SECTIONS=[
+ {id:"water",name:"Water",tip:d=>`4 L per person per day: 2 L to drink and 2 L for cooking and washing. About ${d*8} L covers both of you for ${d===30?"the month":d===7?"the week":"3 days"}.`,items:[
+  I("w1","Food-grade water containers (20 L)","Fill from the tap and seal; refresh every 6 months",1,{d3:[[1,""]],week:[[3,""]],month:[[12,""]]}),
+  I("w2","Bottled water (1.5 L)","Carry-ready for the grab bags",1,{d3:[[4,""]],week:[[6,""]],month:[[12,""]]}),
+  I("w5","Bottled water (15 L)","75 L extra drinking water",1,{d3:null,week:null,month:[[5,""]]}),
+  I("w3","Water purification tablets","In case stored water runs out",0,{d3:[[20,""]],week:[[50,""]],month:[[100,""]]}),
+  I("w4","Gravity or pump water filter","Treats rain or tank water",2,{d3:null,week:null,month:[[1,""]]})]},
+ {id:"food",name:"Food",tip:()=>"Long-life food only: everything here keeps at least 2 years unopened in a cool, dry, dark place. Pick some that need no cooking.",items:[
+  I("f1","White rice","Keeps 10+ years in a sealed bucket",1,{d3:[[1,"kg"]],week:[[2,"kg"]],month:[[20,"kg"]]},{lbl:{month:"2 × 10 kg"}}),
+  I("f2","Dried pasta","Keeps 2+ years",1,{d3:[[0.5,"kg"]],week:[[1,"kg"]],month:[[5,"kg"]]}),
+  I("f3","Rolled oats","For breakfasts",1,{d3:[[0.5,"kg"]],week:[[1,"kg"]],month:[[4,"kg"]]}),
+  I("f12","Dried red lentils","Keeps 5+ years; cooks fast",1,{d3:null,week:null,month:[[3,"kg"]]}),
+  I("f4","Canned beans & chickpeas","Protein, edible cold",1,{d3:[[4,can]],week:[[8,can]],month:[[30,can]]}),
+  I("f5","Canned tuna, salmon or chicken","Edible cold",1,{d3:[[4,can]],week:[[8,can]],month:[[30,can]]}),
+  I("f6","Canned vegetables","",1,{d3:[[4,can]],week:[[8,can]],month:[[30,can]]}),
+  I("f7","Canned soups & stews","Heat-and-eat meals",1,{d3:[[3,can]],week:[[6,can]],month:[[20,can]]}),
+  I("f8","Powdered milk","",0,{d3:[[0.25,"kg"]],week:[[0.5,"kg"]],month:[[2,"kg"]]}),
+  I("f13","Coconut oil","Keeps far longer than liquid oil",0,{d3:null,week:null,month:[[2,["jar","jars"]]]}),
+  I("f9","Sugar, salt & stock","Sugar and salt keep indefinitely",0,{d3:[[0.25,"kg sugar"],[0.1,"kg salt"],[1,["stock pack","stock packs"]]],week:[[0.5,"kg sugar"],[0.25,"kg salt"],[1,["stock pack","stock packs"]]],month:[[2,"kg sugar"],[1,"kg salt"],[2,["stock pack","stock packs"]]]},{sep:" + "}),
+  I("f10","Instant coffee & tea bags","",0,{d3:[[3,"{n} days' worth"]],week:[[7,"{n} days' worth"]],month:[[30,"{n} days' worth"]]}),
+  I("f11","Multivitamins","",0,{d3:[[6,tb]],week:[[14,tb]],month:[[60,tb]]}),
+  I("f14","Mylar bags, oxygen absorbers & buckets","For repacking rice, oats and pasta",0,{d3:null,week:null,month:[[1,"kit"]]})]},
+ {id:"cooking",name:"Cooking",tip:()=>"Only use a gas stove outdoors or by an open window. Carbon monoxide has no smell.",items:[
+  I("c1","Camping gas stove","",1,{d3:[[1,""]],week:[[1,""]],month:[[1,""]]}),
+  I("c2","Gas canisters","About one every 3 days",1,{d3:[[1,""]],week:[[3,""]],month:[[10,""]]}),
+  I("c3","Manual can opener","",1,{d3:[[1,""]],week:[[1,""]],month:[[2,""]]}),
+  I("c4","Matches & lighters","",1,{d3:[[1,["box","boxes"]],[1,["lighter","lighters"]]],week:[[1,["box","boxes"]],[2,["lighter","lighters"]]],month:[[2,["box","boxes"]],[3,["lighter","lighters"]]]},{sep:" + "}),
+  I("c5","Pot, plates, cups & cutlery","",0,{d3:[[1,"set for 2"]],week:[[1,"set for 2"]],month:[[1,"set for 2"]]})]},
+ {id:"power",name:"Power & light",tip:()=>"Keep batteries out of devices so they don't leak, and keep power banks charged.",items:[
+  I("p1","LED torches or head torches","",1,{d3:[[2,""]],week:[[2,""]],month:[[2,""]]}),
+  I("p2","Battery or solar lanterns","Safer than candles",0,{d3:[[1,""]],week:[[1,""]],month:[[2,""]]}),
+  I("p3","AA & AAA batteries","",1,{d3:[[8,"AA"],[4,"AAA"]],week:[[16,"AA"],[8,"AAA"]],month:[[48,"AA"],[24,"AAA"]]},{sep:" + "}),
+  I("p4","Power banks","Fully charged",1,{d3:[[2,""]],week:[[2,""]],month:[[2,""]]}),
+  I("p6","Folding solar charger","Recharges phones and power banks",0,{d3:null,week:null,month:[[1,""]]}),
+  I("p5","Wind-up or battery radio","For official updates",1,{d3:[[1,""]],week:[[1,""]],month:[[1,""]]})]},
+ {id:"health",name:"Health",tip:d=>`Ask your pharmacist about keeping ${d===30?"an extra month":d===7?"an extra week":"a few extra days"} of any regular medicines.`,items:[
+  I("h1","First aid kit","Dressings, bandages, tape, scissors, tweezers",1,{d3:[[1,""]],week:[[1,""]],month:[[1,""]]}),
+  I("h2","Regular prescription medicines","For each person who takes them",1,{d3:[[3,"{n} days extra"]],week:[[7,"{n} days extra"]],month:[[30,"{n} days extra"]]}),
+  I("h3","Pain & fever relief","",1,{d3:[[1,pk]],week:[[1,pk]],month:[[2,pk]]}),
+  I("h4","Oral rehydration sachets","",0,{d3:[[4,""]],week:[[6,""]],month:[[20,""]]}),
+  I("h5","Hand sanitiser","",1,{d3:[[1,"{n} × 500 ml"]],week:[[2,"{n} × 500 ml"]],month:[[4,"{n} × 500 ml"]]})]},
+ {id:"hygiene",name:"Hygiene & toilet",tip:()=>"If the toilet stops working, line a bucket with two bin bags and cover waste with cat litter after each use.",items:[
+  I("s1","Toilet paper","",1,{d3:[[3,["roll","rolls"]]],week:[[6,["roll","rolls"]]],month:[[24,["roll","rolls"]]]}),
+  I("s2","Wet wipes","For washing when water is short",1,{d3:[[2,pk]],week:[[3,pk]],month:[[10,pk]]}),
+  I("s3","Heavy-duty bin bags","",1,{d3:[[10,""]],week:[[20,""]],month:[[50,""]]}),
+  I("s4","Bucket with lid & cat litter","Emergency toilet",0,{d3:[[1,["bucket","buckets"]],[3,"kg litter"]],week:[[1,["bucket","buckets"]],[5,"kg litter"]],month:[[1,["bucket","buckets"]],[10,"kg litter"]]},{sep:" + "}),
+  I("s5","Soap, toothpaste & toothbrushes","",0,{d3:[[1,["bar","bars"]],[1,["tube","tubes"]],[0,["spare brush","spare brushes"]]],week:[[2,["bar","bars"]],[2,["tube","tubes"]],[0,["spare brush","spare brushes"]]],month:[[6,["bar","bars"]],[4,["tube","tubes"]],[2,["spare brush","spare brushes"]]]},{sep:", "}),
+  I("s6","Washing-up liquid & disinfectant","",0,{d3:null,week:null,month:[[2,"each"]]})]},
+ {id:"docs",name:"Documents & money",tip:()=>"Keep these together in one waterproof pouch.",items:[
+  I("d1","Cash in small notes","Card machines fail in power cuts",1,{d3:[[3,"Enough for {n} days"]],week:[[7,"Enough for {n} days"]],month:[[14,"Enough for {n} days"]]}),
+  I("d2","Copies of ID & insurance","",1,{d3:[[1,"set"]],week:[[1,"set"]],month:[[1,"set"]]}),
+  I("d3","Printed contact list","One per grab bag",1,{d3:[[2,["copy","copies"]]],week:[[2,["copy","copies"]]],month:[[2,["copy","copies"]]]}),
+  I("d4","Waterproof pouch","",0,{d3:[[1,""]],week:[[1,""]],month:[[1,""]]})]},
+ {id:"grab",name:"Grab bags",tip:()=>"One bag each by the door, holding 3 days of essentials in case you have to leave.",items:[
+  I("g1","Backpacks","",1,{d3:[[2,""]],week:[[2,""]],month:[[2,""]]}),
+  I("g2","3 days of food & water per person","Taken from the stock above",1,{d3:[[2,pk]],week:[[2,pk]],month:[[2,pk]]}),
+  I("g3","Change of clothes & rain jacket","",0,{d3:[[2,"sets"]],week:[[2,"sets"]],month:[[2,"sets"]]}),
+  I("g4","Phone chargers & cables","",0,{d3:[[2,""]],week:[[2,""]],month:[[2,""]]}),
+  I("g5","Whistle & emergency foil blanket","",0,{d3:[[2,"each"]],week:[[2,"each"]],month:[[2,"each"]]}),
+  I("g6","Spare keys for home & car","",0,{d3:[[1,"set"]],week:[[1,"set"]],month:[[1,"set"]]})]}
+];
+const PLANS={
+ d3:{days:3,h:"3-day emergency plan",lede:"Food and supplies for two adults for three days.",doc:"plan/kit-3day",tab:"3-day"},
+ week:{days:7,h:"7-day emergency plan",lede:"Food and supplies for two adults for one week.",doc:"plan/kit-week",tab:"7-day"},
+ month:{days:30,h:"1-month emergency plan",lede:"Food and supplies for two adults for one month.",doc:"plan/kit",tab:"1-month"}
+};
+const ORDER=["d3","week","month"];
+const COL={water:["#0e6fa3","#e1f0f8"],food:["#8b5e00","#faf0d9"],cooking:["#b2401f","#fbe6df"],power:["#6b4fb0","#eee9f8"],health:["#b3264a","#f9e3e9"],hygiene:["#0f7a74","#dff2f0"],docs:["#4a5a6b","#e9edf2"],grab:["#1d5fa8","#e8f0fa"]};
+const ac=id=>COL[id]?`--ac:${COL[id][0]};--acs:${COL[id][1]}`:"";
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tick='<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fmt=s=>{const [y,m,d]=String(s).split("-").map(Number);return y?new Date(y,m-1,d).toLocaleDateString(undefined,{day:"numeric",month:"short"}):""};
+const num=n=>String(Math.round(n*100)/100);
+const part=([n,u])=>{
+ if(typeof u==="string"&&u.startsWith("kg")&&n<1)return num(n*1000)+" g"+u.slice(2);
+ const w=Array.isArray(u)?(n===1?u[0]:u[1]):u;
+ return w.includes("{n}")?w.replace("{n}",num(n)):(w?num(n)+" "+w:num(n));
+};
+const show=(parts,sep)=>parts.filter(p=>p[0]>0).map(part).join(sep||" + ");
+const amount=(it,p)=>(it.lbl&&it.lbl[p])||show(it.q[p],it.sep);
+
+const LS="emergency-plan-site";
+const obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?{...v}:{};
+let ticks={d3:{},week:{},month:{}},plan="month";
+try{
+ const v=JSON.parse(localStorage.getItem(LS)||"null");
+ if(v){for(const p of ORDER)ticks[p]=obj(v[p]);if(PLANS[v.tab])plan=v.tab}
+}catch(e){}
+const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify({...ticks,tab:plan}))}catch(e){}};
+const status=t=>$("save").textContent=t;
+
+/* where an item stands on the plan being viewed:
+   own = ticked here; full = a smaller plan's purchase already covers it; part = a smaller plan bought some; none */
+function state(it,p){
+ if(ticks[p][it.id])return {k:"own",date:ticks[p][it.id]};
+ const smaller=ORDER.slice(0,ORDER.indexOf(p)).reverse().find(s=>ticks[s][it.id]&&it.q[s]);
+ if(!smaller)return {k:"none"};
+ const have=it.q[smaller],need=it.q[p];
+ const left=need.map((x,i)=>[Math.max(0,x[0]-((have[i]||[0])[0])),x[1]]);
+ if(left.every(x=>x[0]<=0))return {k:"full",from:smaller,date:ticks[smaller][it.id]};
+ return {k:"part",from:smaller,left:show(left,it.sep),bought:amount(it,smaller)};
+}
+const isDone=(it,p)=>["own","full"].includes(state(it,p).k);
+
+function render(){
+ const P=PLANS[plan];
+ $("h1").textContent=P.h;$("lede").textContent=P.lede+" Tick each item as you buy it; your ticks save automatically.";
+ for(const b of document.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",b.dataset.p===plan?"true":"false");
+ const V=SECTIONS.map(s=>({...s,items:s.items.filter(i=>i.q[plan])}));
+ const total=V.reduce((n,s)=>n+s.items.length,0),done=V.reduce((n,s)=>n+s.items.filter(i=>isDone(i,plan)).length,0);
+ $("count").innerHTML=done+" / "+total+"<small>items ready</small>";
+ const pct=Math.round(done/total*100);$("track").style.width=pct+"%";$("trackwrap").setAttribute("aria-valuenow",pct);
+ $("chips").innerHTML=V.map(s=>{const d=s.items.filter(i=>isDone(i,plan)).length;return `<a href="#${s.id}" style="${ac(s.id)}" class="${d===s.items.length?"full":""}">${s.name}<b>${d}/${s.items.length}</b></a>`}).join("");
+ $("list").innerHTML=V.map(s=>{
+  const d=s.items.filter(i=>isDone(i,plan)).length;
+  return `<section class="grp" id="${s.id}" style="${ac(s.id)}"><div class="gh"><h2>${s.name}</h2><span class="gc${d===s.items.length?" full":""}">${d} of ${s.items.length} ready</span></div><p class="tip">${s.tip(P.days)}</p><ul class="items">`+
+   s.items.map(it=>{
+    const st=state(it,plan),done=st.k==="own"||st.k==="full",q=amount(it,plan);
+    const qty=st.k==="part"?`<b>${st.left} left</b><em class="part">of ${q} · ${st.bought} bought for ${PLANS[st.from].tab}</em>`:q+(done?`<em>Got ${esc(fmt(st.date))}${st.k==="full"?` (${PLANS[st.from].tab})`:""}</em>`:"");
+    const tag=it.e===1?'<span class="ess">Essential</span>':it.e===2?'<span class="ess opt">Optional</span>':"";
+    return `<li class="it${done?" done":""}${st.k==="part"?" part":""}"><label for="i-${it.id}"><span><input type="checkbox" id="i-${it.id}" data-id="${it.id}"${done?" checked":""}${st.k==="full"?" disabled":""}><span class="box">${tick}</span></span><span><span class="nm">${it.n}${tag}</span>${it.note?`<span class="nt">${it.note}</span>`:""}</span><span class="q">${qty}</span></label></li>`;
+   }).join("")+`</ul></section>`;
+ }).join("");
+}
+render();
+
+for(const b of document.querySelectorAll(".tabs button"))b.addEventListener("click",()=>{plan=b.dataset.p;lsSave();back();render()});
+
+/* saving to your own server (api.php) */
+const pend={},busy={},tm={};
+async function api(action,body){
+ const r=await fetch("api.php?action="+action,{method:body?"POST":"GET",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined,credentials:"same-origin",cache:"no-store"});
+ if(r.status===401){showLogin();throw {code:401}}
+ if(!r.ok)throw {code:r.status};
+ return r.json();
+}
+function queue(p){
+ lsSave();
+ pend[p]=1;status("Saving…");clearTimeout(tm[p]);tm[p]=setTimeout(()=>flush(p),600);
+}
+async function flush(p){
+ if(busy[p]){tm[p]=setTimeout(()=>flush(p),400);return}
+ if(!pend[p])return;
+ pend[p]=0;busy[p]=1;
+ try{await api("save",{plan:p,ticks:ticks[p]});status("Saved")}
+ catch(e){pend[p]=1;if(e.code!==401){status("Not saved yet, retrying");tm[p]=setTimeout(()=>flush(p),5000)}}
+ finally{busy[p]=0}
+}
+async function load(){
+ try{
+  const d=await api("load");
+  $("login").hidden=true;
+  for(const p of ORDER)if(!pend[p]&&!busy[p])ticks[p]=obj(d[p]);
+  lsSave();const y=scrollY;render();scrollTo(0,y);status("Saved");
+ }catch(e){if(e.code!==401)status("Can't reach the server; showing ticks saved on this device")}
+}
+function showLogin(){$("login").hidden=false;status("Log in to save");setTimeout(()=>$("pw").focus(),50)}
+$("lform").addEventListener("submit",async e=>{
+ e.preventDefault();$("lerr").textContent="";
+ try{
+  const r=await fetch("api.php?action=login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("pw").value}),credentials:"same-origin"});
+  if(!r.ok){$("lerr").textContent=r.status===401?"That password is wrong. Try again.":r.status===429?"Too many wrong tries. Wait 15 minutes and try again.":"The server didn't answer. Check the site setup and try again.";$("pw").value="";return}
+  $("pw").value="";$("login").hidden=true;
+  await load();
+  for(const p of ORDER)if(pend[p])flush(p);
+ }catch(err){$("lerr").textContent="Can't reach the server. Check your connection."}
+});
+$("logout").addEventListener("click",async()=>{try{await fetch("api.php?action=logout",{method:"POST",credentials:"same-origin"})}catch(e){}showLogin()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&$("login").hidden)load()});
+
+$("list").addEventListener("change",e=>{
+ const id=e.target.dataset&&e.target.dataset.id;if(!id)return;
+ if(e.target.checked)ticks[plan][id]=today();else delete ticks[plan][id];
+ const y=scrollY;render();scrollTo(0,y);$("i-"+id)?.focus({preventScroll:true});
+ queue(plan);
+});
+
+function bindReset(){$("reset").addEventListener("click",()=>{
+ const p=plan;
+ $("rz").innerHTML=`<span>Untick everything on the ${PLANS[p].tab} list? <button type="button" class="btn warn" id="ry">Clear ticks</button> <button type="button" class="btn" id="rn">Keep</button></span>`;
+ $("ry").addEventListener("click",()=>{ticks[p]={};render();queue(p);back()});
+ $("rn").addEventListener("click",back);
+})}
+function back(){$("rz").innerHTML='<button type="button" class="btn" id="reset">Clear all ticks</button>';bindReset()}
+bindReset();
+
+load();
+}
+</script>
+</body>
+</html>

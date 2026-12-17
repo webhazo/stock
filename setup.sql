@@ -1,0 +1,6 @@
+-- Run this once in phpMyAdmin (SQL tab) on your new database.
+CREATE TABLE IF NOT EXISTS plan_ticks (
+  plan VARCHAR(10) NOT NULL PRIMARY KEY,
+  ticks TEXT NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) DEFAULT CHARSET=utf8mb4;
