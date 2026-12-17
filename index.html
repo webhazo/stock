@@ -25,9 +25,12 @@ button,input{font:inherit}
 <style>
 .top{padding-block:28px 18px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
 .top p{grid-column:1/-1}
-.top .tabs{grid-column:2;grid-row:1;justify-self:end;margin-top:0;position:relative;top:22px}
+.top .tabs{grid-column:2;grid-row:1;justify-self:end;align-self:end;margin-top:0;position:relative;top:0}
+.ttl{display:grid;gap:10px;justify-items:start}.logo{width:52px;height:52px;display:block}
+.gl{justify-self:center;width:64px;height:64px}
 @media(max-width:640px){.top{grid-template-columns:minmax(0,1fr)}.top .tabs{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px;top:0}}
 .top h1{font-size:clamp(36px,6vw,52px)}
+@media(max-width:640px){.logo{width:44px;height:44px}}
 .top p{margin:0;color:var(--mut)}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
 .bar .wrap{display:grid;gap:8px}
@@ -46,7 +49,8 @@ nav.chips a.full b{color:var(--ok);opacity:1}
 .tabs button[aria-selected=true]{background:var(--blue);color:#fff}
 </style>
 <header class="wrap top">
-  <h1 id="h1">1-month emergency plan</h1>
+  <div class="ttl"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1d5fa8"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 17.5 24 11.5l12 6v13L24 36.5l-12-6z"/><path d="M12 17.5l12 6 12-6M24 23.5v13M18 14.5l12 6v4.5"/></g><circle cx="37" cy="36" r="8" fill="#2e7650" stroke="#fff" stroke-width="2.4"/><path d="M33.4 36.2l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h1 id="h1">1-month emergency plan</h1></div>
   <p id="lede">Food and supplies for two adults for one month. Tick each item as you buy it; your ticks save automatically.</p>
   <div class="tabs" role="tablist" aria-label="Plan length">
     <button type="button" role="tab" id="tab-d3" data-p="d3" aria-selected="false">3 days</button>
@@ -116,6 +120,7 @@ li.it.done .nm{color:var(--mut);text-decoration:line-through;text-decoration-col
 </style>
 <div id="login">
   <form id="lform">
+    <svg class="logo gl" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1d5fa8"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 17.5 24 11.5l12 6v13L24 36.5l-12-6z"/><path d="M12 17.5l12 6 12-6M24 23.5v13M18 14.5l12 6v4.5"/></g><circle cx="37" cy="36" r="8" fill="#2e7650" stroke="#fff" stroke-width="2.4"/><path d="M33.4 36.2l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h2>Emergency supply plan</h2>
     <p>Enter your password to open the checklist.</p>
     <input type="password" id="pw" inputmode="numeric" autocomplete="current-password" aria-label="Password" required>
