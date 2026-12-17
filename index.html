@@ -50,12 +50,12 @@ nav.chips a.full b{color:var(--ok);opacity:1}
 </style>
 <header class="wrap top">
   <div class="ttl"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1d5fa8"/><path d="M24 9.5 36 14v9.5c0 7.6-5 12.6-12 15-7-2.4-12-7.4-12-15V14z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M18.5 24.2l4 4 7.5-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <h1 id="h1">1-month emergency plan</h1></div>
-  <p id="lede">Food and supplies for two adults for one month. Tick each item as you buy it; your ticks save automatically.</p>
+  <h1 id="h1">3-day emergency plan</h1></div>
+  <p id="lede">Food and supplies for two adults for three days. Tick each item as you buy it; your ticks save automatically.</p>
   <div class="tabs" role="tablist" aria-label="Plan length">
-    <button type="button" role="tab" id="tab-d3" data-p="d3" aria-selected="false">3 days</button>
+    <button type="button" role="tab" id="tab-d3" data-p="d3" aria-selected="true">3 days</button>
     <button type="button" role="tab" id="tab-week" data-p="week" aria-selected="false">7 days</button>
-    <button type="button" role="tab" id="tab-month" data-p="month" aria-selected="true">1 month</button>
+    <button type="button" role="tab" id="tab-month" data-p="month" aria-selected="false">1 month</button>
   </div>
 </header>
 <div class="bar"><div class="wrap">
@@ -235,10 +235,10 @@ const amount=(it,p)=>(it.lbl&&it.lbl[p])||show(it.q[p],it.sep);
 
 const LS="emergency-plan-site";
 const obj=v=>v&&typeof v==="object"&&!Array.isArray(v)?{...v}:{};
-let ticks={d3:{},week:{},month:{}},plan="month";
+let ticks={d3:{},week:{},month:{}},plan="d3"; /* always opens on the 3-day tab */
 try{
  const v=JSON.parse(localStorage.getItem(LS)||"null");
- if(v){for(const p of ORDER)ticks[p]=obj(v[p]);if(PLANS[v.tab])plan=v.tab}
+ if(v){for(const p of ORDER)ticks[p]=obj(v[p])}
 }catch(e){}
 const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify({...ticks,tab:plan}))}catch(e){}};
 const status=t=>$("save").textContent=t;
